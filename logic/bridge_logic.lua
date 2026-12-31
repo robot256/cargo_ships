@@ -150,7 +150,7 @@ function CreateBridge(entity, player, robot)
         create_build_effect_smoke = false
       }
       if not newr then
-        game.print("Warning, could not build invisible bridge rail at "..util.positiontostr(newpos))
+        game.print({"cargo-ships-messages.cannot-build-bridge-rail", util.positiontostr(newpos)})
       else
         rails[#rails+1] = newr
       end
@@ -170,7 +170,7 @@ function CreateBridge(entity, player, robot)
         create_build_effect_smoke = false
       }
       if not news then
-        game.print("Warning, could not build invisible bridge signal at "..util.positiontostr(newpos))
+        game.print({"cargo-ships-messages.cannot-build-bridge-signal", util.positiontostr(newpos)})
       else
         signals[#signals+1] = news
       end
@@ -296,7 +296,7 @@ local function bridgeLocationFromGate(gatepos)
   elseif vector_to_gate.x == -0.5 and vector_to_gate.y == 0.5 then
     bridgedir = defines.direction.west
   else
-    game.print("Error couldn't find bridge direction")
+    game.print({"cargo-ships-messages.unknown-bridge-direction"})
     return
   end
   
