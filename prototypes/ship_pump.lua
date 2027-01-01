@@ -76,6 +76,7 @@ loading_pump.collision_box = {{-0.29, -1.9}, {0.29, 1.9}}
 loading_pump.selection_box = {{-0.5, 0}, {0.5, 2}}
 loading_pump.fluid_wagon_tank_valve_max_distance = 3.5
 loading_pump.fast_replaceable_group = "ship_pump"
+loading_pump.next_upgrade = nil
 
 --log(serpent.block({wagon_connection_graphics=pump.wagon_connection_graphics}))
 
