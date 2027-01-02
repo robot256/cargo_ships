@@ -37,10 +37,10 @@ local function split(inputstr, sep)
   return t
 end
 
-local usage_string_get = "Usage: /cargo-ships-get-oil-settings <planet>"
-commands.add_command("cargo-ships-get-oil-settings", "Get oil settings\n" .. usage_string_get, function(command)
+local usage_string_get = {"cargo-ships-oil-rig-messages.get-usage"}
+commands.add_command("cargo-ships-get-oil-settings", {"cargo-ships-oil-rig-messages.get-help", usage_string_get}, function(command)
   if not command.parameter or (not game.planets[command.parameter] and not game.surfaces[command.parameter]) then
-    game.print("Invalid planet specified.")
+    game.print({"cargo-ships-oil-rig-messages.invalid-planet"})
     game.print(usage_string_get)
     return
   end
@@ -48,7 +48,7 @@ commands.add_command("cargo-ships-get-oil-settings", "Get oil settings\n" .. usa
   local planet = game.planets[command.parameter]
   if not surface then
     if not planet.surface then
-      game.print("Planet " .. planet.name .. " has not been generated yet")
+      game.print({"cargo-ships-oil-rig-messages.not-generated", planet.name})
       return
     end
     surface = planet.surface
@@ -61,20 +61,20 @@ commands.add_command("cargo-ships-get-oil-settings", "Get oil settings\n" .. usa
   end
   local map_gen_settings = surface.map_gen_settings
   local crude_autoplace_controls = map_gen_settings.autoplace_controls[crude_control_name]
-  game.print(command.parameter .. " crude-oil settings: " .. serpent.line(crude_autoplace_controls))
+  game.print({"cargo-ships-oil-rig-messages.crude-settings", command.parameter, serpent.line(crude_autoplace_controls)})
   local offshore_autoplace_controls = map_gen_settings.autoplace_controls[offshore_control_name]
-  game.print(command.parameter .. " offshore-oil settings: " .. serpent.line(offshore_autoplace_controls))
+  game.print({"cargo-ships-oil-rig-messages.offshore-settings", command.parameter, serpent.line(offshore_autoplace_controls)})
 end)
 
-local usage_string = "Usage: /cargo-ships-set-oil-settings <planet> <offshore-oil/crude-oil> <default/off/{frequency=X,richness=Y,size=Z}>"
-commands.add_command("cargo-ships-set-oil-settings", "Set oil configuration\n" .. usage_string, function(command)
+local usage_string = {"cargo-ships-oil-rig-messages.set-usage"}
+commands.add_command("cargo-ships-set-oil-settings", {"cargo-ships-oil-rig-messages.set-help", usage_string}, function(command)
   if not command.parameter then
     game.print(usage_string)
     return
   end
   local params = split(command.parameter, " ")
   if #params ~= 3 then
-    game.print("Wrong number of parameters")
+    game.print({"cargo-ships-oil-rig-messages.parameter-count"})
     game.print(usage_string)
     return
   end
@@ -86,11 +86,11 @@ commands.add_command("cargo-ships-set-oil-settings", "Set oil configuration\n" .
   
   if not surface then
     if not planet then
-      game.print("Planet " .. planet_name .. " does not exist")
+      game.print({"cargo-ships-oil-rig-messages.unknown-planet", planet_name})
       return
     end
     if not planet.surface then
-      game.print("Planet " .. planet_name .. " has not been generated yet")
+      game.print({"cargo-ships-oil-rig-messages.not-generated", planet_name})
       return
     end
     surface = planet.surface
@@ -108,7 +108,7 @@ commands.add_command("cargo-ships-set-oil-settings", "Set oil configuration\n" .
       control_name = "aquilo_offshore_oil"
     end
   else
-    game.print("Unknown resource name: " .. resource_name)
+    game.print({"cargo-ships-oil-rig-messages.unknown-resource", resource_name})
     return
   end
   local map_gen_settings = surface.map_gen_settings
@@ -121,18 +121,18 @@ commands.add_command("cargo-ships-set-oil-settings", "Set oil configuration\n" .
     map_gen_settings.autoplace_settings.entity.settings[resource_name] = {}
   else
     if not settings_string:match("^{.*}$") then
-      game.print("Error parsing settings: " .. settings_string)
+      game.print({"cargo-ships-oil-rig-messages.parse-error", settings_string})
       game.print(usage_string)
       return
     end
     local ok, res = serpent.load(settings_string)
     if not ok then
-      game.print("Error parsing settings: " .. settings_string)
+      game.print({"cargo-ships-oil-rig-messages.parse-error", settings_string})
       game.print(usage_string)
       return
     end
     if  (res.frequency==nil or res.size==nil or res.richness==nil) then
-      game.print("Missing settings table parameters: " .. settings_string)
+      game.print({"cargo-ships-oil-rig-messages.missing-values", settings_string})
       game.print(usage_string)
       return
     end
@@ -148,5 +148,5 @@ commands.add_command("cargo-ships-set-oil-settings", "Set oil configuration\n" .
 
   -- Doesn't delete entities, doesn't create entities if they've already been autoplaced
   surface.regenerate_entity(resource_name)
-  game.print("Set " .. planet_name .. " " .. resource_name .. " settings to " .. settings_string)
+  game.print({"cargo-ships-oil-rig-messages.settings-changed", planet_name, resource_name, settings_string})
 end)
