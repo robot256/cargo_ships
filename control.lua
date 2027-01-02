@@ -86,12 +86,13 @@ local function OnEntityBuilt(event)
         -- see if there is an engine ghost from a blueprint behind us
         local ghost = surface.find_entities_filtered{ghost_name=ship_data.engine, position=engine_loc.pos, force=force, limit=1}[1]
         if ghost then
+          local ghost_name = ghost.ghost_name
           --game.print("found ghost at "..util.positiontostr(ghost.position).." pointing "..tostring(ghost.orientation)..", reviving")
           local dummy
           dummy, engine = ghost.revive()
           -- If couldn't revive engine, destroy ghost
           if not engine then
-            game.print({"cargo-ships-messages.cannot-revive-ghost", util.positiontostr(ghost.position)})
+            game.print{"cargo-ship-message.error-revive-ghost", ghost_name, util.positiontostr(ghost.position)}
             ghost.destroy()
           end
         end

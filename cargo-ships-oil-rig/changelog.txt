@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.5
+Date: 2027-01-02
+  Bugfixes:
+    - Fixed crash when using the /cargo-ships-set-oil-settings command.
+  Changes:
+    - Localized remaining error message strings and cleaned up message formatting.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.4
 Date: 2026-11-07
   Bugfixes:

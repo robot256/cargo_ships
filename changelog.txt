@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.10
+Date: 2027-01-02
+  Bugfixes:
+    - Fixed compatibility with Planet Linox mod (and others that add next_upgrade to the vanilla pump).
+  Changes:
+    - Localized remaining error message strings and cleaned up message formatting.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.9
 Date: 2026-11-07
   Bugfixes:
@@ -56,7 +63,7 @@ Date: 2026-06-29
     - Moved Oil rig and Offshore oil from Cargo Ships into a standalone mod (https://mods.factorio.com/mod/cargo-ships-oil-rig).
     - Moved Floating Power Pole from Cargo Ships into a standalone mod (https://mods.factorio.com/mod/cargo-ships-floating-electric-pole).
     - The runtime API to add ships and boats has been replaced with a Mod Data format.  See the example in prototypes/ship-definitions.lua.
-   Changes:
+  Changes:
     - Oil Tanker ships now have 6 connections points, aligned visually with the graphics. (They still only carry one fluid per ship.)
     - Oil Tankers must be connected to dedicated "Ship loading pump" and "Ship unloading pump" entities, which have extended arms to reach the ship from land.
     - Ships may be fast-replaced and upgraded by robots.
